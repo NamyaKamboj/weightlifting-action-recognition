@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+data/raw/
+data/processed/
+checkpoints/
+*.pth
+*.pt
+logs/
+results/logs/
+.env
