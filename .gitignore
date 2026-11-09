@@ -1,11 +1,35 @@
-__pycache__/
-*.pyc
-.ipynb_checkpoints/
-data/raw/
-data/processed/
-checkpoints/
+# Virtual Environments
+venv/
+.venv/
+env/
+
+# Datasets and Large Files
+data/
+*.seq
+*.avi
+*.mp4
+*.npz
+*.zip
+*.tar.gz
+
+# Model Weights and Checkpoints
 *.pth
 *.pt
-logs/
-results/logs/
-.env
+*.onnx
+checkpoints/
+models/pretrained/
+
+# Python Cache & Notebooks
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# OpenPose output files (JSONs can be large with thousands of frames)
+*_keypoints.json
+openpose_output/
+
+fit3d_train/
+fit3d_test/
+data/
+*.npz
+*.seq
