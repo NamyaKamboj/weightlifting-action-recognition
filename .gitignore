@@ -1,35 +1,32 @@
-# Virtual Environments
-venv/
-.venv/
-env/
+# ---- raw data (large, must never be committed) ----
+data/raw/
+data/processed/
 
-# Datasets and Large Files
-data/
-*.seq
-*.avi
-*.mp4
-*.npz
-*.zip
-*.tar.gz
-
-# Model Weights and Checkpoints
+# ---- stray checkpoints / model blobs ----
 *.pth
 *.pt
 *.onnx
 checkpoints/
 models/pretrained/
 
-# Python Cache & Notebooks
+# ---- python ----
 __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
 
-# OpenPose output files (JSONs can be large with thousands of frames)
-*_keypoints.json
+# ---- OpenPose / preprocessed skeletons ----
+*keypoints.json
 openpose_output/
 
-fit3d_train/
-fit3d_test/
-data/
+# ---- envs ----
+venv/
+.venv/
+env/
+
+# ---- misc ----
 *.npz
 *.seq
+*.avi
+*.mp4
+*.zip
+*.tar.gz
