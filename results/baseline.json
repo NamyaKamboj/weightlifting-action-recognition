@@ -1,0 +1,8 @@
+{
+    "condition": "clean_stgcn",
+    "test_acc": 0.5238,
+    "val_acc": 0.5714,
+    "epochs": 80,
+    "seed": 0,
+    "notes": "ST-GCN, NTU 25-joint layout, spatial strategy, per-(V,C) train normalization"
+}
