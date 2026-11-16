@@ -5,18 +5,17 @@ with open("data/raw/fit3d_info.json") as f:
     info = json.load(f)
 
 # ---- expected splits (must match convert_fit3d.py) ----
-all_train  = info["train_subj_names"]        # s03..s11
-test_subjs = info["test_subj_names"]         # s02,s12,s13
-train_subjs = all_train[:5]                  # s03,s04,s05,s07,s08
-val_subjs   = all_train[5:]                  # s09,s10,s11
+    train_subjs = ["s03", "s04", "s05", "s07"]
+    val_subjs = ["s08"]
+    test_subjs = ["s09", "s10", "s11"]   # HOLD-OUT
 
-subj_to_split = {s: "train" for s in train_subjs}
-subj_to_split.update({s: "val" for s in val_subjs})
-subj_to_split.update({s: "test" for s in test_subjs})
+    subj_to_split = {}
+    subj_to_split.update({s: "train" for s in train_subjs})
+    subj_to_split.update({s: "val" for s in val_subjs})
+    subj_to_split.update({s: "test" for s in test_subjs})
 
 RAW_DIRS = {
-    "train_src": "data/raw/fit3d_train",
-    "test_src":  "data/raw/fit3d_test",
+    "train_src": "data/raw/fit3d_train"
 }
 
 # ---- index every joints3d_25 JSON we can find ----

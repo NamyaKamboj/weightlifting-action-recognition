@@ -12,24 +12,26 @@ def convert_dataset(raw_dir, info_path, output_dir):
         info = json.load(f)
 
     # ---------- 1. Split ----------
-    all_train = info["train_subj_names"]         # s03,s04,s05,s07,s08,s09,s10,s11
-    test_subjs = info["test_subj_names"]         # s02,s12,s13
-    train_subjs = all_train[:5]                  # s03,s04,s05,s07,s08
-    val_subjs   = all_train[5:]                  # s09,s10,s11
+    train_subjs = ["s03", "s04", "s05", "s07"]
+    val_subjs = ["s08"]
+    test_subjs = ["s09", "s10", "s11"]   # HOLD-OUT
 
-    splits = {"train": train_subjs, "val": val_subjs, "test": test_subjs}
-    subj_to_split = {s: k for k, v in splits.items() for s in v}
+    subj_to_split = {}
+    subj_to_split.update({s: "train" for s in train_subjs})
+    subj_to_split.update({s: "val" for s in val_subjs})
+    subj_to_split.update({s: "test" for s in test_subjs})
+    
     print(f"Train: {train_subjs}\nVal:   {val_subjs}\nTest:  {test_subjs} (HOLD-OUT)")
 
     # ---------- 2. Build master class list ----------
-    all_actions = sorted(info["subj_to_act"][all_train[0]])
+    all_actions = sorted(info["subj_to_act"][train_subjs[0]])  #s03
     if EXCLUDE_WARMUPS:
         all_actions = [a for a in all_actions if not a.startswith("warmup_")]
     label_map = {a: i for i, a in enumerate(all_actions)}
     print(f"Using {len(all_actions)} classes.")
 
     # ---------- 3. Output dirs ----------
-    for split in splits:
+    for split in ["train", "val", "test"]:
         os.makedirs(os.path.join(output_dir, split), exist_ok=True)
     with open(os.path.join(output_dir, "label_map.json"), "w") as f:
         json.dump(label_map, f, indent=2)
