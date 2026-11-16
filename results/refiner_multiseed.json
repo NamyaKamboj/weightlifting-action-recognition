@@ -1,0 +1,13 @@
+{
+  "condition": "temporal_refiner",
+  "architecture": "bidirectional GRU, hidden=32, 2 layers, per-joint",
+  "corruption": {"drop_ratio": 0.2, "noise_sigma": 0.02},
+  "seeds": {
+    "0": {"val_mse": 0.005260, "ckpt": "checkpoints/refiner_best_s0.pth"},
+    "1": {"val_mse": 0.004941, "ckpt": "checkpoints/refiner_best_s1.pth"},
+    "2": {"val_mse": 0.005542, "ckpt": "checkpoints/refiner_best_s2.pth"}
+  },
+  "val_mse_mean": 0.005248,
+  "val_mse_std": 0.000245,
+  "note": "Plateaus by epoch ~60; 80 epochs is right-sized. val < train in late epochs is a val-set artifact (single subject, 28 samples), not leakage."
+}
