@@ -1,0 +1,23 @@
+{
+  "condition": "clean_stgcn",
+  "seeds": {
+    "0": {"val_acc": 0.5714, "test_acc": 0.5238, "ckpt": "checkpoints/stgcn_clean_best_s0.pth"},
+    "1": {"val_acc": 0.5357, "test_acc": 0.4524, "ckpt": "checkpoints/stgcn_clean_best_s1.pth"},
+    "2": {"val_acc": 0.6071, "test_acc": 0.5952, "ckpt": "checkpoints/stgcn_clean_best_s2.pth"}
+  },
+  "test_acc_mean": 0.5238,
+  "test_acc_std": 0.0713,
+  "val_acc_mean": 0.5714,
+  "config": {
+    "epochs": 80,
+    "batch_size": 8,
+    "lr": 1e-3,
+    "weight_decay": 1e-4,
+    "layout": "ntu-rgb+d",
+    "strategy": "spatial",
+    "num_class": 28,
+    "num_train": 112,
+    "num_val": 28,
+    "num_test": 84
+  }
+}
