@@ -1,13 +1,34 @@
 {
-  "condition": "temporal_refiner",
-  "architecture": "bidirectional GRU, hidden=32, 2 layers, per-joint",
-  "corruption": {"drop_ratio": 0.2, "noise_sigma": 0.02},
-  "seeds": {
-    "0": {"val_mse": 0.005260, "ckpt": "checkpoints/refiner_best_s0.pth"},
-    "1": {"val_mse": 0.004941, "ckpt": "checkpoints/refiner_best_s1.pth"},
-    "2": {"val_mse": 0.005542, "ckpt": "checkpoints/refiner_best_s2.pth"}
+  "config": {
+    "model": "TemporalRefiner",
+    "architecture": "bidirectional GRU, per-joint",
+    "hidden_size": 32,
+    "num_layers": 2,
+    "dropout": 0.1,
+    "input_dim": 2,
+    "epochs": 80,
+    "loss": "MSE (vs clean target)",
+    "optimizer": "Adam",
+    "corruption": {
+      "drop_ratio": 0.5,
+      "noise_sigma": 0.15,
+      "implementation": "zero-pad dropped frames, then add Gaussian joint noise to all frames"
+    },
+    "seed_list": [0, 1, 2],
+    "hardware": "NVIDIA RTX 2000 Ada Generation"
   },
-  "val_mse_mean": 0.005248,
-  "val_mse_std": 0.000245,
-  "note": "Plateaus by epoch ~60; 80 epochs is right-sized. val < train in late epochs is a val-set artifact (single subject, 28 samples), not leakage."
+  "per_seed": {
+    "0": {"best_val_mse": 0.053366},
+    "1": {"best_val_mse": 0.052320},
+    "2": {"best_val_mse": 0.042804}
+  },
+  "aggregate": {
+    "best_val_mse": {"mean": 0.04950, "std": 0.00571}
+  },
+  "checkpoints": {
+    "0": "checkpoints/refiner_best_s0.pth",
+    "1": "checkpoints/refiner_best_s1.pth",
+    "2": "checkpoints/refiner_best_s2.pth"
+  },
+  "notes": "Trained under STRONG corruption (drop_ratio=0.5, noise_sigma=0.15). Supersedes the earlier WEAK run (0.2/0.02); WEAK checkpoints were overwritten and are not preserved. in_dim=2 reflects (x,y) coords after Z-drop; each joint's (T,2) sequence is processed independently (bidirectional GRU), preserving skeletal structure."
 }
