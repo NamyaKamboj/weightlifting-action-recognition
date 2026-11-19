@@ -1,0 +1,53 @@
+{
+  "config": {
+    "drop_ratio": 0.5,
+    "noise_sigma": 0.15,
+    "num_test": 84,
+    "num_class": 28
+  },
+  "per_seed": {
+    "0": {
+      "clean": 0.4524,
+      "corrupted": 0.2619,
+      "refined": 0.5,
+      "delta_corrupt": -0.1905,
+      "delta_recover": 0.2381
+    },
+    "1": {
+      "clean": 0.5952,
+      "corrupted": 0.2976,
+      "refined": 0.5714,
+      "delta_corrupt": -0.2976,
+      "delta_recover": 0.2738
+    },
+    "2": {
+      "clean": 0.5833,
+      "corrupted": 0.3214,
+      "refined": 0.5238,
+      "delta_corrupt": -0.2619,
+      "delta_recover": 0.2024
+    }
+  },
+  "aggregate": {
+    "clean": {
+      "mean": 0.5436,
+      "std": 0.0647
+    },
+    "corrupted": {
+      "mean": 0.2936,
+      "std": 0.0245
+    },
+    "refined": {
+      "mean": 0.5317,
+      "std": 0.0297
+    },
+    "delta_corrupt": {
+      "mean": -0.25,
+      "std": 0.0445
+    },
+    "delta_recover": {
+      "mean": 0.2381,
+      "std": 0.0291
+    }
+  }
+}

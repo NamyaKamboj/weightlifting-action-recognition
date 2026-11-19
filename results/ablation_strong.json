@@ -1,0 +1,23 @@
+{
+  "config": {
+    "drop_ratio": 0.5,
+    "noise_sigma": 0.15,
+    "num_test": 84,
+    "num_class": 28,
+    "split_test": ["s09", "s10", "s11"],
+    "corruption_rng": "np.random.default_rng(seed * 1_000_003 + test_idx) — identical corrupted tensor fed to conditions (b) and (c)"
+  },
+  "per_seed": {
+    "0": {"clean": 0.4524, "corrupted": 0.2619, "refined": 0.5000, "delta_corrupt": -0.1905, "delta_recover": 0.2381},
+    "1": {"clean": 0.5952, "corrupted": 0.2976, "refined": 0.5714, "delta_corrupt": -0.2976, "delta_recover": 0.2738},
+    "2": {"clean": 0.5833, "corrupted": 0.3214, "refined": 0.5238, "delta_corrupt": -0.2619, "delta_recover": 0.2024}
+  },
+  "aggregate": {
+    "clean":         {"mean": 0.5436, "std": 0.0647},
+    "corrupted":     {"mean": 0.2936, "std": 0.0245},
+    "refined":       {"mean": 0.5317, "std": 0.0297},
+    "delta_corrupt": {"mean": -0.2500, "std": 0.0445},
+    "delta_recover": {"mean": 0.2381, "std": 0.0291}
+  },
+  "interpretation": "Corruption of 50% frame drop + sigma=0.15 joint noise degrades ST-GCN from 54.4% to 29.4% (-25.0 pp). The temporal refiner recovers to 53.2% (+23.8 pp), i.e. ~95% of the lost accuracy. The refiner does not fully close the gap to clean (residual -1.2 pp) but substantially reduces cross-seed variance (0.065 -> 0.030)."
+}
