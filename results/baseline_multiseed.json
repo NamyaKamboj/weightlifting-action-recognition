@@ -1,23 +1,42 @@
 {
-  "condition": "clean_stgcn",
-  "seeds": {
-    "0": {"val_acc": 0.5714, "test_acc": 0.5238, "ckpt": "checkpoints/stgcn_clean_best_s0.pth"},
-    "1": {"val_acc": 0.5357, "test_acc": 0.4524, "ckpt": "checkpoints/stgcn_clean_best_s1.pth"},
-    "2": {"val_acc": 0.6071, "test_acc": 0.5952, "ckpt": "checkpoints/stgcn_clean_best_s2.pth"}
-  },
-  "test_acc_mean": 0.5238,
-  "test_acc_std": 0.0713,
-  "val_acc_mean": 0.5714,
   "config": {
+    "model": "ST-GCN",
+    "in_channels": 2,
+    "num_class": 28,
+    "graph_args": {"layout": "ntu-rgb+d", "strategy": "spatial"},
+    "edge_importance_weighting": true,
+    "params": 3090366,
     "epochs": 80,
     "batch_size": 8,
-    "lr": 1e-3,
-    "weight_decay": 1e-4,
-    "layout": "ntu-rgb+d",
-    "strategy": "spatial",
-    "num_class": 28,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "lr_scheduler": "cosine",
+    "optimizer": "Adam",
+    "split": {
+      "train": ["s03", "s04", "s05", "s07"],
+      "val":   ["s08"],
+      "test":  ["s09", "s10", "s11"]
+    },
     "num_train": 112,
     "num_val": 28,
-    "num_test": 84
-  }
+    "num_test": 84,
+    "exclude_warmups": true,
+    "hardware": "NVIDIA RTX 2000 Ada Generation",
+    "seed_list": [0, 1, 2]
+  },
+  "per_seed": {
+    "0": {"best_val_acc": 0.5714, "final_test_acc": 0.5238},
+    "1": {"best_val_acc": 0.5357, "final_test_acc": 0.4524},
+    "2": {"best_val_acc": 0.6071, "final_test_acc": 0.5952}
+  },
+  "aggregate": {
+    "best_val_acc":  {"mean": 0.5714, "std": 0.0360},
+    "final_test_acc": {"mean": 0.5238, "std": 0.0713}
+  },
+  "checkpoints": {
+    "0": "checkpoints/stgcn_clean_best_s0.pth",
+    "1": "checkpoints/stgcn_clean_best_s1.pth",
+    "2": "checkpoints/stgcn_clean_best_s2.pth"
+  },
+  "notes": "Baseline ST-GCN on clean Fit3D (public training partition, held-out split s09/s10/s11). This is condition (a) of the corruption ablation."
 }
