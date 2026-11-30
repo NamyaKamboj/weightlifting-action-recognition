@@ -5,11 +5,11 @@ Corruption: drop_ratio=0.5, noise_sigma=0.15
 
 Condition                                Mean Acc      ±Std
 ------------------------------------------------------------------------
-(a) Clean + ST-GCN                         0.5436   0.0647
-(b) Corrupted + ST-GCN                     0.2936   0.0245
-(c) Corrupted → Refine → ST-GCN            0.5317   0.0297
+(a) Clean + ST-GCN                         0.6270   0.0113
+(b) Corrupted + ST-GCN                     0.5079   0.0405
+(c) Corrupted → Refine → ST-GCN            0.5912   0.0112
 
 Deltas (aggregate mean across seeds):
-  Corruption damage (b - a):   -0.2500 ± 0.0445
-  Refiner recovery (c - b):    +0.2381 ± 0.0291
+  Corruption damage (b - a):   -0.1190 ± 0.0515
+  Refiner recovery (c - b):    +0.0833 ± 0.0515
 ========================================================================

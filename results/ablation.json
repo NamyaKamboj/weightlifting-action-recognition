@@ -7,47 +7,47 @@
   },
   "per_seed": {
     "0": {
-      "clean": 0.4524,
-      "corrupted": 0.2619,
-      "refined": 0.5,
+      "clean": 0.6429,
+      "corrupted": 0.4524,
+      "refined": 0.6071,
       "delta_corrupt": -0.1905,
-      "delta_recover": 0.2381
+      "delta_recover": 0.1548
     },
     "1": {
-      "clean": 0.5952,
-      "corrupted": 0.2976,
-      "refined": 0.5714,
-      "delta_corrupt": -0.2976,
-      "delta_recover": 0.2738
+      "clean": 0.619,
+      "corrupted": 0.5476,
+      "refined": 0.5833,
+      "delta_corrupt": -0.0714,
+      "delta_recover": 0.0357
     },
     "2": {
-      "clean": 0.5833,
-      "corrupted": 0.3214,
-      "refined": 0.5238,
-      "delta_corrupt": -0.2619,
-      "delta_recover": 0.2024
+      "clean": 0.619,
+      "corrupted": 0.5238,
+      "refined": 0.5833,
+      "delta_corrupt": -0.0952,
+      "delta_recover": 0.0595
     }
   },
   "aggregate": {
     "clean": {
-      "mean": 0.5436,
-      "std": 0.0647
+      "mean": 0.627,
+      "std": 0.0113
     },
     "corrupted": {
-      "mean": 0.2936,
-      "std": 0.0245
+      "mean": 0.5079,
+      "std": 0.0405
     },
     "refined": {
-      "mean": 0.5317,
-      "std": 0.0297
+      "mean": 0.5912,
+      "std": 0.0112
     },
     "delta_corrupt": {
-      "mean": -0.25,
-      "std": 0.0445
+      "mean": -0.119,
+      "std": 0.0515
     },
     "delta_recover": {
-      "mean": 0.2381,
-      "std": 0.0291
+      "mean": 0.0833,
+      "std": 0.0515
     }
   }
 }
