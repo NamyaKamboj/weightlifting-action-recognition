@@ -3,7 +3,7 @@
 CMPT 742 final project 
 (Namya Kamboj)
 
-## What this is
+## About Project
 
 ST-GCN trained on Fit3D weightlifting skeletons, with a small GRU-based refiner
 that tries to clean up corrupted inputs before classification. Built to study
@@ -105,12 +105,12 @@ python -m src.eval_ablation --drop_ratio 0.5 --noise_sigma 0.15
 Video classification doesn't work. The pose extraction does, but the ST-GCN classifier predicts garbage on MediaPipe skeletons (something like `walk_the_box` at 100% confidence regardless of what the athlete is doing). This is a domain gap: Fit3D uses 3D root-centered coordinates from motion capture; MediaPipe outputs 2D image-space coordinates from a single camera. Fixing this would require fine-tuning on MediaPipe-extracted data, which I didn't have. Documented
 as future work.
 
-`Small training set.` 4 samples per class. The confusion matrix shows 12 of 28 classes hit 3/3, but some get systematically confused, deadlift vs barbell_shrug (both upright standing with a barbell), clean_and_press vs a few other compound lifts. More data would help.
+**Small training set.** 4 samples per class. The confusion matrix shows 12 of 28 classes hit 3/3, but some get systematically confused, deadlift vs barbell_shrug (both upright standing with a barbell), clean_and_press vs a few other compound lifts. More data would help.
 
-`Interpolation-based frame dropping was a bust.` My first version used
+**Interpolation-based frame dropping was a bust.** My first version used
 np.interp to fill dropped frames. It reconstructed smooth motion so perfectly that corruption had zero effect on accuracy. Switched to zero-padding, which actually simulates tracker failure. Took me a while to catch, but the ablation became meaningful after that.
 
-`Fit3D test set has no public annotations.` Official evaluation requires
+**Fit3D test set has no public annotations.** Official evaluation requires
 uploading to a challenge server with a 3-day turnaround. Not feasible for a class project, so I held out 3 subjects from the training partition as a pseudo-test set.
 
 ## Figures
