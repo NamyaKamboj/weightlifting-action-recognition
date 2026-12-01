@@ -6,7 +6,6 @@ import streamlit as st
 
 from src.data.corruption import corrupt
 from src.models.stgcn import Model as STGCNModel
-# from src.models.graph import Graph
 from src.refine import TemporalRefiner
 
 # ---------------------------------------------------------------------------
@@ -54,23 +53,14 @@ def load_models(ckpt_dir: str, seed: int, device_str: str):
 @st.cache_resource
 def load_norm_stats():
     stats = np.load("data/processed/train_stats.npz")
-    mean = stats["mean"].astype(np.float32).T   # (V, C)
+    mean = stats["mean"].astype(np.float32).T
     std  = stats["std"].astype(np.float32).T
     return mean, std
-
-
-# @st.cache_resource
-# def load_edges():
-#     g = Graph(layout="ntu-rgb+d", strategy="spatial")
-#     g.get_edge("ntu-rgb+d")
-#     e = np.array(g.edge)               # (49, 2)
-#     return e[e[:, 0] != e[:, 1]]       # (24, 2) — physical edges only
 
 
 device_str = "cuda" if torch.cuda.is_available() else "cpu"
 stgcn, refiner, device = load_models(CKPT_DIR, SEED, device_str)
 norm_mean, norm_std = load_norm_stats()
-# EDGES = load_edges()
 
 
 # ---------------------------------------------------------------------------
@@ -101,7 +91,6 @@ def parse_skeleton_json(uploaded_file) -> np.ndarray:
 
 @torch.no_grad()
 def predict(arr: np.ndarray, apply_refiner: bool):
-    """arr: already-corrupted (T, 25, 2) numpy -> (class_name, confidence)."""
     x = torch.from_numpy(arr).permute(2, 0, 1).unsqueeze(0).unsqueeze(-1).to(device)
     if apply_refiner:
         ref_in = x.squeeze(-1).permute(0, 2, 3, 1).contiguous()
@@ -114,7 +103,6 @@ def predict(arr: np.ndarray, apply_refiner: bool):
 
 
 def denormalize(arr):
-    """arr: (T, V, C) normalized -> un-normalized for visualization."""
     return arr * (norm_std + 1e-6) + norm_mean
 
 
@@ -136,7 +124,6 @@ def render_skeleton(frame_xy: np.ndarray, title: str = ""):
 
 
 def render_phase_bar(frame_idx: int):
-    """Horizontal 5-phase bar with marker at frame_idx (0..TARGET_T-1)."""
     fig, ax = plt.subplots(figsize=(8, 0.9))
     for (name, lo, hi), color in zip(PHASES, PHASE_COLORS):
         ax.barh(0, hi - lo, left=lo, height=0.8, color=color,
@@ -161,30 +148,77 @@ def current_phase(frame_idx: int):
 # ---------------------------------------------------------------------------
 # UI
 # ---------------------------------------------------------------------------
-st.title("🏋️ Weightlifting Action Recognition")
+st.title("Weightlifting Action Recognition")
 st.caption("Robust skeleton-based recognition under corruption — CMPT 742")
 
-# ---- Sidebar ----
+# ---- Sidebar: mode selector FIRST ----
 with st.sidebar:
-    st.header("Input")
-    uploaded = st.file_uploader("Upload skeleton JSON", type=["json"])
+    st.header("Mode")
+    mode = st.radio(
+        "Select input",
+        ["Skeleton JSON (classifier)", "Video demo (pose extraction)"],
+        label_visibility="collapsed",
+    )
     st.divider()
-    st.header("Controls")
-    severity = st.slider("Corruption severity", 0.0, 1.0, 0.0, 0.05)
-    st.caption(f"→ drop_ratio = {severity:.2f}, noise_σ = {severity*0.3:.2f}")
+
+    if mode == "Skeleton JSON (classifier)":
+        st.header("Input")
+        uploaded = st.file_uploader("Upload skeleton JSON", type=["json"])
+        st.divider()
+        st.header("Controls")
+        severity = st.slider("Corruption severity", 0.0, 1.0, 0.0, 0.05)
+        st.caption(f"→ drop_ratio = {severity:.2f}, noise_σ = {severity*0.3:.2f}")
+    else:
+        uploaded = None
+        severity = 0.0
+
     st.divider()
-    st.caption(f"Model: seed {SEED} (test 52.4% ± 7.1%)")
+    st.caption(f"Model: seed {SEED} (clean test 62.7% ± 1.1%)")
     st.caption(f"Device: {device_str}")
 
+
+# ---------------------------------------------------------------------------
+# Video demo path
+# ---------------------------------------------------------------------------
+if mode == "Video demo (pose extraction)":
+    st.header("Video Pipeline — Pose Extraction Demo")
+    st.caption(
+        "MediaPipe pose extraction running on raw video input. "
+        "The overlay shows what the pose extractor 'sees' at each frame."
+    )
+
+    st.video("assets/test_lift_overlay.mp4")
+
+    st.markdown("### About this demo")
+    st.markdown(
+        "**What works:** MediaPipe correctly tracks the athlete's body joints across the lift "
+        "(green skeleton = detected pose, red dots = joint locations). "
+        "This demonstrates the pose-extraction stage of the pipeline functioning on real video."
+    )
+    st.markdown(
+        "**Limitation:** The downstream ST-GCN classifier does not transfer well from "
+        "single-camera 2D pose estimates to its training distribution (Fit3D's studio-captured "
+        "3D root-relative skeletons). This is a domain gap — see **report §6 (Limitations)** "
+        "for discussion and proposed solutions (domain adaptation, fine-tuning)."
+    )
+    st.info(
+        "**The classifier works well on Fit3D skeletons** — switch to "
+        "**'Skeleton JSON (classifier)'** in the sidebar to see the full pipeline "
+        "with 62.7% test accuracy and the corruption/refiner ablation."
+    )
+    st.stop()
+
+
+# ---------------------------------------------------------------------------
+# Skeleton JSON classifier path
+# ---------------------------------------------------------------------------
 if uploaded is None:
     st.info("Upload a skeleton JSON in the sidebar to begin.")
     st.stop()
 
-# ---- Parse ----
-arr_norm = parse_skeleton_json(uploaded)          # (T=100, V=25, C=2) normalized
-arr_viz_clean = denormalize(arr_norm)             # for clean skeleton display
+arr_norm = parse_skeleton_json(uploaded)
+arr_viz_clean = denormalize(arr_norm)
 
-# Build the corrupted array once with a deterministic RNG
 rng = np.random.default_rng(0)
 arr_corrupt = arr_norm.copy()
 if severity > 0:
@@ -192,7 +226,6 @@ if severity > 0:
                           noise_sigma=severity * 0.3, rng=rng)
 arr_viz_corrupt = denormalize(arr_corrupt)
 
-# ---- Layout ----
 left, right = st.columns([2, 1])
 
 with left:
@@ -215,7 +248,6 @@ with left:
 with right:
     st.subheader("Predictions")
 
-    # Compute all three conditions on the SAME corrupted array
     cls_clean, conf_clean = predict(arr_norm, apply_refiner=False)
     cls_corr, conf_corr = predict(arr_corrupt, apply_refiner=False)
     cls_ref, conf_ref = predict(arr_corrupt, apply_refiner=True)
@@ -225,12 +257,12 @@ with right:
 
     st.markdown("**(b) Corrupted → ST-GCN**")
     st.metric(label="Prediction", value=cls_corr,
-          delta=f"{(conf_corr - conf_clean)*100:+.1f} pp",
-          delta_color="inverse")
+              delta=f"{(conf_corr - conf_clean)*100:+.1f} pp",
+              delta_color="inverse")
 
     st.markdown("**(c) Corrupted → Refiner → ST-GCN**")
     st.metric(label="Prediction", value=cls_ref,
-          delta=f"{(conf_ref - conf_corr)*100:+.1f} pp")
+              delta=f"{(conf_ref - conf_corr)*100:+.1f} pp")
 
     st.divider()
     if severity > 0:
