@@ -198,7 +198,7 @@ if mode == "Video demo (pose extraction)":
     st.markdown(
         "**Limitation:** The downstream ST-GCN classifier does not transfer well from "
         "single-camera 2D pose estimates to its training distribution (Fit3D's studio-captured "
-        "3D root-relative skeletons). This is a domain gap — see **report §6 (Limitations)** "
+        "3D root-relative skeletons). This is a domain gap — see **report (Limitations)** "
         "for discussion and proposed solutions (domain adaptation, fine-tuning)."
     )
     st.info(
