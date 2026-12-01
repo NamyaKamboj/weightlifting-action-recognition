@@ -62,19 +62,22 @@ video. The pose extractor works fine (you can see the skeleton tracking the
 athlete). The classifier doesn't transfer well to MediaPipe output though, see
 "Known issues" below.
 
-## Repo Layout
-app.py                       Streamlit demo
-src/train.py                 ST-GCN training
-src/refine.py                Refiner training
-src/eval_ablation.py         Three-condition ablation runner
-src/data/corruption.py       Frame dropping + joint noise
-src/data/extract_mediapipe.py    MediaPipe pose extraction (Tasks API)
-src/data/mediapipe_to_fit3d.py   Remap 33 → 25 joints
-src/data/overlay_mediapipe_on_video.py    Draw skeleton on video
-src/models/stgcn.py, graph.py, tgcn.py    Model + graph definitions
-checkpoints/                 Trained weights (.pth)
-results/                     JSON result files
-assets/                      Demo sample, figures, overlay video
+## Repo Layout (Key Files)
+| Path | Description |
+| --- | --- |
+| `app.py` | Streamlit demo |
+| `src/train.py` | ST-GCN training |
+| `src/refine.py` | Refiner training |
+| `src/eval_ablation.py` | Three-condition ablation runner |
+| `src/data/corruption.py` | Frame dropping + joint noise |
+| `src/data/extract_mediapipe.py` | MediaPipe pose extraction (Tasks API) |
+| `src/data/mediapipe_to_fit3d.py` | Remap 33 → 25 joints |
+| `src/data/overlay_mediapipe_on_video.py` | Draw skeleton on video |
+| `src/models/stgcn.py`, `graph.py`, `tgcn.py` | Model + graph definitions |
+| `checkpoints/` | Trained weights (`.pth`) |
+| `results/` | JSON result files |
+| `assets/` | Demo sample, figures, overlay video |
+
 
 ## Setup
 Tested on Python 3.11 + PyTorch 2.x with CUDA 12.4, on an RTX 2000 Ada (Lab GPU)
