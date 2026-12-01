@@ -27,6 +27,6 @@ env/
 *.npz
 *.seq
 *.avi
-*.mp4
+# *.mp4
 *.zip
 *.tar.gz
