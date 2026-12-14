@@ -32,11 +32,7 @@ from src.refine import TemporalRefiner
 # ----------------------------- dataset wrapper -----------------------------
 class CorruptedTestSet(Dataset):
     """
-    Wraps Fit3DDataset (test split, normalised). At __getitem__, also
-    returns the corrupted version of the same sample so both conditions
-    can be evaluated on identical inputs.
-
-    Yields: (clean, corrupted, label)
+    Outputs: (clean, corrupted, label)
       clean     : (C=2, T=100, V=25, M=1) tensor — condition (a) input
       corrupted : same shape, same normalisation — conditions (b)/(c) input
       label     : int
@@ -92,8 +88,7 @@ def evaluate_condition(model, loader, device, refiner=None):
     Runs one condition over the test loader.
     If refiner is None -> evaluates on the clean tensor (condition a).
     If refiner is provided -> evaluates on clean tensor, then the corrupted
-    and refined tensors are both evaluated by caller. See main() for the
-    cleaner flow.
+    and refined tensors are both evaluated.
     """
     model.eval()
     total_correct, total = 0, 0
