@@ -1,9 +1,7 @@
 """
-Baseline ST-GCN training on clean Fit3D.
-
 Usage:
   python -m src.train                     # train clean baseline
-  python -m src.train --epochs 80
+  python -m src.train --epochs 300
   python -m src.train --eval_only         # skip training, load best, report test acc
 
 Outputs:
