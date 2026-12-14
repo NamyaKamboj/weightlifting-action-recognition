@@ -6,18 +6,13 @@ For each seed in {0, 1, 2}:
   (b) Corrupted  : corrupted test skeleton          -> ST-GCN
   (c) Refined    : corrupted test skeleton -> Refiner -> ST-GCN
 
-The corruption applied at test time for (b) and (c) is drawn fresh per
-sample with a seed derived from (seed, test_index), so the two conditions
-see identical corrupted inputs — the only difference is whether the
-refiner is inserted.
-
 Outputs:
-  results/ablation.json        per-seed + aggregate accuracy
-  results/ablation.txt         human-readable table
+  results/ablation.json        
+  results/ablation.txt         
 
 Usage:
   python -m src.eval_ablation
-  python -m src.eval_ablation --drop_ratio 0.2 --noise_sigma 0.02
+  python -m src.eval_ablation --drop_ratio 0.5 --noise_sigma 0.15
 """
 import argparse
 import json
