@@ -1,13 +1,11 @@
 """
-Temporal refinement module + training/eval harness.
-
 Architecture: small bidirectional GRU over the temporal axis, per-joint.
 Input:  corrupted (T, 25, 2)
 Output: refined   (T, 25, 2)
 Trained with MSE against clean target.
 
 Usage:
-  python -m src.refine --epochs 80 --seed 0    # train refiner for seed 0
+  python -m src.refine --epochs 300 --seed 0    # train refiner for seed 0
   python -m src.refine --eval --seed 0         # report refiner MSE on val
 """
 import argparse
